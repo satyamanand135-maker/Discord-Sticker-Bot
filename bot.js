@@ -111,7 +111,7 @@ client.on("messageCreate", async (message) => {
   if (now - lastTime < COOLDOWN_SECONDS * 1000) return;
 
   const history = channelHistory.get(channelId) || [];
-  if (history.length < 2 || Math.random() > 0.4) return;
+  if (history.length < 2) return;
 
   try {
     const decision = await getRelevantSticker(history);
